@@ -20,6 +20,8 @@ android {
         targetSdk = 35
         versionCode = (System.getenv("TEL_VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("TEL_VERSION_NAME") ?: "1.0.0"
+        // Where new versions are published. Opened in the browser; Tel itself never goes online.
+        buildConfigField("String", "RELEASES_URL", "\"https://github.com/arvinderss/tel/releases/latest\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }

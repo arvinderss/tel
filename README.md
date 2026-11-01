@@ -12,6 +12,8 @@ Log each fill-up in a few seconds: amount, rate and volume from the pump (enter 
 
 Download the latest `tel-x.y.z.apk` from [Releases](../../releases) and open it on your phone. Android will ask you to allow installs from your browser or file manager. Requires Android 8.0 or newer.
 
+**Updating:** Settings → *Updates* → **Check for updates** opens the latest release in your browser (Tel itself has no internet access, so it can't check on its own). If it's newer than the version shown in Settings, download the `.apk` and open it. Android installs it over Tel and keeps all your data.
+
 ## Using it
 
 1. **First launch:** name your vehicle, choose fuel type, units and currency.

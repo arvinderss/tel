@@ -1,5 +1,6 @@
 package app.tel.ui.settings
 
+import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -130,7 +131,14 @@ fun SettingsScreen(settings: AppSettings, onManageVehicles: () -> Unit) {
 
             SectionTitle("Privacy")
             Notice("Tel has no internet permission, no account, no analytics and no ads. Your fill-ups never leave this device unless you export them.")
-            Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+            SectionTitle("Updates")
+            UpdatesCard(onCheck = {
+                val opened = runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.RELEASES_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }.isSuccess
+                if (!opened) scope.launch { snackbar.showSnackbar("No browser found. Visit ${BuildConfig.RELEASES_URL}") }
+            })
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -200,6 +208,32 @@ private fun CsvCopyCard(
                 Button(enabled = !busy, onClick = onSetUp, modifier = Modifier.fillMaxWidth()) { Text("Create CSV file") }
                 OutlinedButton(enabled = !busy, onClick = onUseExisting, modifier = Modifier.fillMaxWidth()) { Text("Use an existing Tel CSV") }
             }
+        }
+    }
+}
+
+/**
+ * Tel has no internet permission, so it can't check for updates itself. This hands off to the
+ * browser, which opens the latest release; installing the new APK over Tel keeps all data.
+ */
+@Composable
+private fun UpdatesCard(onCheck: () -> Unit) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("You have Tel ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Tel can't go online, so it opens the latest release in your browser instead. If the version there is newer, download the .apk and open it. Android installs it over Tel and keeps all your data.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(onClick = onCheck, modifier = Modifier.fillMaxWidth()) { Text("Check for updates") }
+            Text(
+                "First time? Android may ask you to allow installing apps from your browser.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

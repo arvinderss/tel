@@ -109,6 +109,7 @@ class AppFlowTest {
 
         compose.onNodeWithText("Settings").performClick()
         waitForText("US (miles, US gallons, MPG)")
+        compose.onNodeWithText("Check for updates").performScrollTo().assertExists()
         compose.onNodeWithText("US (miles, US gallons, MPG)").performScrollTo().performClick()
         compose.onNodeWithText("Dashboard").performClick()
         // 15 km/L = 35.3 MPG
