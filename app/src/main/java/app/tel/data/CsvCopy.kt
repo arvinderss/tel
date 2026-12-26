@@ -17,7 +17,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * Keeps ONE user-chosen CSV file (e.g. Documents/Tel/tel-fillups.csv) up to date with all data.
+ * Keeps ONE user-chosen CSV file (e.g. Documents/Tel/tel-fillups.csv, or a file in Google Drive)
+ * up to date with all data. For Drive, the Drive app does the syncing; Tel itself never goes online.
  *
  * The file is chosen in the system file dialog (create or open document). That grants access
  * to that single file only, survives app updates and reboots, and needs no storage permission.
@@ -58,18 +59,25 @@ class CsvCopy(
     suspend fun writeNow(): Boolean = mutex.withLock {
         val uri = settings.current().csv.uri?.let(Uri::parse) ?: return@withLock false
         val bytes = transfer.csvText().toByteArray(Charsets.UTF_8)
-        val ok = withContext(Dispatchers.IO) {
-            val modes = listOf("wt", "rwt", "w")
-            modes.any { mode ->
-                runCatching {
-                    resolver.openOutputStream(uri, mode)?.use { it.write(bytes); it.flush() } ?: error("no stream")
-                }.isSuccess
-            }
-        }
+        val ok = withContext(Dispatchers.IO) { writeVerified(uri, bytes) }
         if (ok) settings.setCsvWritten(clock())
         else settings.setCsvError("Couldn't update your CSV file. It may have been moved, renamed or deleted.")
         ok
     }
+
+    /**
+     * Writes [bytes] and reads the file back to confirm it holds exactly them. Cloud providers such
+     * as Google Drive differ in which write modes they support and whether they truncate the old
+     * content, so each mode is tried until one gives a correct file.
+     */
+    private fun writeVerified(uri: Uri, bytes: ByteArray): Boolean =
+        listOf("wt", "rwt", "w").any { mode ->
+            runCatching {
+                resolver.openOutputStream(uri, mode)?.use { it.write(bytes); it.flush() } ?: error("no stream")
+                val back = resolver.openInputStream(uri)?.use { it.readBytes() } ?: error("no read")
+                back.contentEquals(bytes)
+            }.getOrDefault(false)
+        }
 
     /** Links a file the user just created and writes to it straight away. */
     suspend fun linkNewFile(uri: Uri): Boolean {

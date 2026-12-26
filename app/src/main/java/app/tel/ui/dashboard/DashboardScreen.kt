@@ -320,7 +320,7 @@ private fun CsvCards(settings: AppSettings, onSetUp: () -> Unit, onSnooze: () ->
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Keep a copy outside the app", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(
-                    "Tel can keep one CSV file on your phone up to date with all your fill-ups. It stays even if you uninstall Tel, and opens in any spreadsheet.",
+                    "Tel can keep one CSV file, on your phone or in Google Drive, up to date with all your fill-ups. It stays even if you uninstall Tel, and opens in any spreadsheet.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 Button(onClick = onSetUp) { Text("Set up CSV copy") }

@@ -202,7 +202,7 @@ private fun CsvCopyCard(
                 if (csv.error != null) TextButton(onClick = onStop) { Text("Stop updating") }
             } else {
                 Text(
-                    "Keep all your vehicles and fill-ups in one CSV file on your phone. Tel updates it after every change; it survives uninstalling Tel and opens in any spreadsheet. Tel can only see that one file.",
+                    "Keep all your vehicles and fill-ups in one CSV file, on your phone or in your Google Drive. Tel updates it after every change; it survives uninstalling Tel and opens in any spreadsheet. Tel can only see that one file.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Button(enabled = !busy, onClick = onSetUp, modifier = Modifier.fillMaxWidth()) { Text("Create CSV file") }

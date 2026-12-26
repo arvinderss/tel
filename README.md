@@ -55,6 +55,7 @@ Values are stored once, in kilometres, litres and price per litre, as exact deci
 Tel can keep **one CSV file** of your choice up to date with all your vehicles and fill-ups (Settings → *Your data* → *Create CSV file*, or the reminder card on the dashboard).
 
 - You pick the location in Android's own "save as" dialog. Making a folder just for it, such as `Documents/Tel`, is a good idea.
+- **To keep it in your Google account**, choose *Drive* in that dialog's menu and save it in a folder such as `My Drive/Tel`. The Google Drive app syncs it; Tel still has no internet permission and no Google sign-in, and can see only that one file. Each write is read back to confirm Drive saved it.
 - Tel gets access to **that one file only**, not to a folder or your storage, and needs no storage permission. The access lasts across updates and restarts.
 - The file is rewritten after every save, edit or delete. It is never blanked out automatically, not even by "Delete all data".
 - It **stays on your phone when Tel is uninstalled**. After reinstalling, tap **I have a Tel CSV file from before** on the welcome screen to get everything back. Tel then keeps updating the same file.

@@ -53,7 +53,7 @@ fun rememberCsvActions(onMessage: (String) -> Unit, onRestored: suspend () -> Un
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) scope.launch {
             val ok = c.csvCopy.linkNewFile(uri)
-            onMessage(if (ok) "CSV copy set up. Tel will keep it up to date." else "Couldn't write to that file. Try another location.")
+            onMessage(if (ok) "CSV copy set up. Tel will keep it up to date." else "Couldn't write to that file. Try another location, or make sure the Drive app is up to date.")
         }
     }
 
@@ -79,11 +79,15 @@ fun rememberCsvActions(onMessage: (String) -> Unit, onRestored: suspend () -> Un
             title = { Text("Keep a copy as a CSV file") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Tel will save all your vehicles and fill-ups to one CSV file and update it after every change. It opens in any spreadsheet app.")
-                    Text("The file stays on your phone even if you uninstall Tel. To get your data back, open it from Tel's welcome screen.")
+                    Text("Tel will save all your vehicles and fill-ups to one CSV file and update it after every change. It opens in any spreadsheet app, including Google Sheets.")
+                    Text("The file stays even if you uninstall Tel. To get your data back, open it from Tel's welcome screen.")
                     Text(
                         "Tip: in the next screen, create a folder just for it, such as Documents/Tel, and save the file there.",
                         style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.primary),
+                    )
+                    Text(
+                        "Want it in your Google account? Open the menu (☰) in the next screen, choose Drive and pick a folder such as My Drive/Tel. The Drive app keeps it synced; Tel still never goes online and can see only this one file.",
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("Tel can only see this one file, nothing else on your phone.", style = MaterialTheme.typography.bodySmall)
                 }
